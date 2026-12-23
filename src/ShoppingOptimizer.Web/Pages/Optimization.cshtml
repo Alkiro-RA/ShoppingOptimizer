@@ -1,0 +1,11 @@
+@page
+@model ShoppingOptimizer.Web.Pages.OptimizationModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "User")]
+@{
+    ViewData["Title"] = "Wynik optymalizacji";
+}
+<div class="page-head"><div><div class="eyebrow">Zakupy · Optymalizacja</div><h1 class="h1">Wynik optymalizacji</h1><p class="lead" data-job-state>Odczytuję status zadania…</p></div><a class="btn btn-secondary" asp-page="/Cart">Wróć do koszyka</a></div>
+<section class="card card-pad" data-job-result hidden></section>
+<div class="callout callout-warning" data-job-error hidden></div>
+<script>window.optimizationJobId = "@Model.JobId";</script>
+<script src="~/js/cart.js" asp-append-version="true"></script>

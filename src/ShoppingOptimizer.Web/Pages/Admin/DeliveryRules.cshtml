@@ -1,0 +1,41 @@
+@page
+@model ShoppingOptimizer.Web.Pages.Admin.DeliveryRulesModel
+@using ShoppingOptimizer.Domain
+@{ ViewData["Title"] = "Reguły dostawy"; }
+<div class="admin-layout"><partial name="_AdminNavigation" /><section class="admin-main">
+    <div class="admin-title"><div><div class="eyebrow">Panel administratora</div><h1>Reguły dostawy</h1><p>Reguły są pogrupowane według sklepu. Nie można dodawać ich ręcznie.</p></div></div>
+    @if (Model.Message is not null) { <div class="callout callout-success">@Model.Message</div> }
+    @if (Model.Error is not null) { <div class="callout callout-warning">@Model.Error</div> }
+    @foreach (var group in Model.Rules.GroupBy(rule => new { rule.StoreCode, rule.StoreName }))
+    {
+        <section class="card card-pad" style="margin-bottom:16px"><div class="store-head"><h2 class="section-title">@group.Key.StoreName</h2><span class="pill pill-blue">@group.Key.StoreCode</span></div>
+            @foreach (var rule in group)
+            {
+                <div class="store-row"><span><strong>@rule.Name</strong><br /><span class="small muted">@DeliveryRulesModel.ConditionLabel(rule.ConditionType) · priorytet @rule.Priority · @rule.DeliveryCost.ToString("0.00") zł</span></span>
+                    <span><span class="pill @(rule.IsActive ? "pill-green" : "pill-red")">@(rule.IsActive ? "Aktywna" : "Nieaktywna")</span>
+                    <button class="btn btn-secondary btn-small" type="button" data-edit-rule
+                        data-store-code="@rule.StoreCode" data-rule-code="@rule.RuleCode" data-name="@rule.Name"
+                        data-cost="@rule.DeliveryCost.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-priority="@rule.Priority"
+                        data-active="@rule.IsActive.ToString().ToLowerInvariant()" data-condition="@rule.ConditionType"
+                        data-operator="@rule.Operator" data-value="@rule.Value" data-category="@rule.CategoryCode">Edytuj</button></span>
+                </div>
+            }
+        </section>
+    }
+</section></div>
+<dialog id="rule-editor" class="card card-pad" style="width:min(560px,calc(100% - 24px));border:1px solid var(--line);border-radius:16px">
+    <form method="post" asp-page-handler="Edit">
+        <div class="store-head"><h2 class="section-title">Edytuj regułę dostawy</h2><button class="btn btn-quiet btn-small" type="button" data-close-rule aria-label="Zamknij">Zamknij</button></div>
+        <input type="hidden" name="StoreCode" id="rule-store" /><input type="hidden" name="RuleCode" id="rule-code" />
+        <div class="field"><label for="rule-name">Nazwa</label><input class="input" id="rule-name" name="Name" required /></div>
+        <div class="field"><label for="rule-condition">Warunek</label><select class="select" id="rule-condition" name="ConditionType">@foreach (var condition in Enum.GetValues<DeliveryConditionType>()) { <option value="@condition">@DeliveryRulesModel.ConditionLabel(condition)</option> }</select></div>
+        <div class="grid grid-2"><div class="field"><label for="rule-operator">Operator</label><select class="select" id="rule-operator" name="Operator"><option value="">—</option>@foreach (var op in Enum.GetValues<ComparisonOperator>()) { <option value="@op">@DeliveryRulesModel.OperatorLabel(op)</option> }</select></div>
+        <div class="field"><label for="rule-value">Wartość</label><input class="input" id="rule-value" name="Value" type="number" step="0.01" /></div></div>
+        <div class="field"><label for="rule-category">Kategoria</label><select class="select" id="rule-category" name="CategoryCode"><option value="">—</option>@foreach (var category in Model.Categories) { <option value="@category.CategoryCode">@category.Name</option> }</select></div>
+        <div class="grid grid-2"><div class="field"><label for="rule-cost">Koszt dostawy</label><input class="input" id="rule-cost" name="DeliveryCost" type="number" min="0" step="0.01" required /></div>
+        <div class="field"><label for="rule-priority">Priorytet</label><input class="input" id="rule-priority" name="Priority" type="number" step="1" required /></div></div>
+        <div class="field"><label><input id="rule-active" name="IsActive" type="checkbox" value="true" /> Aktywna</label><input name="IsActive" type="hidden" value="false" /></div>
+        <div class="toolbar"><button class="btn btn-primary" type="submit">Zapisz</button><button class="btn btn-secondary" type="button" data-close-rule>Anuluj</button></div>
+    </form>
+</dialog>
+<script src="~/js/admin.js" asp-append-version="true"></script>

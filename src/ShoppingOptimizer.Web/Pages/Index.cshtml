@@ -1,0 +1,77 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Katalog produktów";
+}
+<div class="page-head">
+    <div><div class="eyebrow">Zakupy · Katalog</div><h1 class="h1">Znajdź produkty do swojego koszyka</h1><p class="lead">Porównuj dostępne produkty. Optymalizator wybierze podział zakupów o najniższym łącznym koszcie.</p></div>
+    <a class="btn btn-primary" asp-page="/Cart">Koszyk</a>
+</div>
+<form method="get" class="toolbar" style="margin-bottom:18px">
+    <label class="search"><span>⌕</span><input name="Search" value="@Model.Search" placeholder="Szukaj produktu lub kodu..." /></label>
+    <select class="select" name="CategoryCode" style="max-width:250px">
+        <option value="">Wszystkie kategorie</option>
+        @foreach (var category in Model.Categories)
+        {
+            <option value="@category.CategoryCode" selected="@(category.CategoryCode == Model.CategoryCode)">@category.Name</option>
+        }
+    </select>
+    <button class="btn btn-secondary" type="submit">Szukaj</button>
+</form>
+<div class="grid grid-4">
+    @foreach (var product in Model.CatalogPage.Products)
+    {
+        <article class="card product-card">
+            <div class="product-visual"><span class="product-emoji">🛍️</span></div>
+            <div class="product-body">
+                <div class="product-title">@product.Name</div>
+                <div class="product-meta">@product.CategoryName · kod @product.ProductCode</div>
+                @if (product.AvailableQuantity > 0 && product.LowestUnitPrice is not null)
+                {
+                    <div class="price-row"><span class="price">@product.LowestUnitPrice.Value.ToString("0.00") zł</span><span class="price-note">od / szt.</span></div>
+                    <div class="product-meta">Dostępne łącznie: @product.AvailableQuantity szt.</div>
+                    @if (User.IsInRole("User"))
+                    {
+                        <button class="btn btn-primary" type="button" data-add-product="@product.Id" data-product-name="@product.Name" data-product-available="@product.AvailableQuantity">Dodaj do koszyka</button>
+                    }
+                    else
+                    {
+                        <a class="btn btn-secondary" asp-page="/Account/Login">Zaloguj się, aby dodać</a>
+                    }
+                }
+                else
+                {
+                    <span class="pill pill-red">Brak dostępności</span>
+                }
+            </div>
+        </article>
+    }
+</div>
+@if (Model.CatalogPage.TotalProducts == 0)
+{
+    <div class="card empty"><div class="empty-icon">⌕</div><strong>Nie znaleziono produktów</strong></div>
+}
+else
+{
+    <nav class="catalog-pagination" aria-label="Stronicowanie katalogu">
+        @if (Model.CatalogPage.PageNumber > 1)
+        {
+            <a class="btn btn-secondary" href="/?pageNumber=@(Model.CatalogPage.PageNumber - 1)&amp;categoryCode=@Uri.EscapeDataString(Model.CategoryCode ?? string.Empty)&amp;search=@Uri.EscapeDataString(Model.Search ?? string.Empty)">Poprzednia</a>
+        }
+        else
+        {
+            <span class="btn btn-secondary is-disabled" aria-disabled="true">Poprzednia</span>
+        }
+        <span class="catalog-page-status" aria-live="polite">Strona @Model.CatalogPage.PageNumber z @Model.CatalogPage.TotalPages · @Model.CatalogPage.TotalProducts produktów</span>
+        @if (Model.CatalogPage.PageNumber < Model.CatalogPage.TotalPages)
+        {
+            <a class="btn btn-secondary" href="/?pageNumber=@(Model.CatalogPage.PageNumber + 1)&amp;categoryCode=@Uri.EscapeDataString(Model.CategoryCode ?? string.Empty)&amp;search=@Uri.EscapeDataString(Model.Search ?? string.Empty)">Następna</a>
+        }
+        else
+        {
+            <span class="btn btn-secondary is-disabled" aria-disabled="true">Następna</span>
+        }
+    </nav>
+}
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="~/js/cart.js" asp-append-version="true"></script>

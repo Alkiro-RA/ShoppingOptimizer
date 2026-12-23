@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · ShoppingOptimizer</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body data-cart-owner="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value">
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" asp-page="/Index"><span class="brand-mark">S</span><span>ShoppingOptimizer<small>SMART SHOPPING</small></span></a>
+            <nav class="nav"><a asp-page="/Index">Katalog</a>@if (User.IsInRole("User")){<a asp-page="/Cart">Koszyk</a>}</nav>
+            <div class="top-actions">
+                @if (User.IsInRole("Administrator"))
+                {
+                    <a class="btn btn-secondary btn-small" asp-page="/Admin/Index">Panel administratora</a>
+                }
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="small muted">@User.Identity.Name</span>
+                    <form method="post" asp-page="/Account/Logout"><button class="btn btn-quiet btn-small" type="submit">Wyloguj</button></form>
+                }
+                else
+                {
+                    <a class="btn btn-secondary btn-small" asp-page="/Account/Login">Zaloguj się</a>
+                    <a class="btn btn-primary btn-small" asp-page="/Account/Register">Utwórz konto</a>
+                }
+            </div>
+        </div>
+    </header>
+    <main class="page"><div class="container">@RenderBody()</div></main>
+    <footer class="footer"><div class="container">ShoppingOptimizer · Zakupy z optymalizacją kosztów</div></footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

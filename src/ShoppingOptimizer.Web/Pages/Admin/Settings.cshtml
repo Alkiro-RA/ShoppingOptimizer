@@ -1,0 +1,13 @@
+@page
+@model ShoppingOptimizer.Web.Pages.Admin.SettingsModel
+@{ ViewData["Title"] = "Ustawienia"; }
+<div class="admin-layout"><partial name="_AdminNavigation" /><section class="admin-main">
+    <div class="admin-title"><div><div class="eyebrow">Panel administratora</div><h1>Ustawienia aplikacji</h1><p>Parametry wpływające na zachowanie systemu.</p></div></div>
+    @if (Model.Message is not null) { <div class="callout callout-success">@Model.Message</div> }
+    @if (Model.Error is not null) { <div class="callout callout-warning">@Model.Error</div> }
+    <section class="card card-pad" style="max-width:620px"><div class="eyebrow">Optymalizacja</div><h2 class="section-title">Próg wysyłki wyniku e-mailem</h2>
+        <p class="small muted">Gdy rzeczywisty czas obliczeń przekroczy próg, wynik jest wysyłany po zakończeniu zadania.</p>
+        <form method="post"><div class="field"><label asp-for="EmailThreshold">Parametr n (sekundy)</label><input asp-for="EmailThreshold" class="input" type="number" min="1" step="1" /></div><button class="btn btn-primary" type="submit">Zapisz ustawienie</button></form>
+        <p class="helper">Wartość początkowa: 10 sekund.</p>
+    </section>
+</section></div>

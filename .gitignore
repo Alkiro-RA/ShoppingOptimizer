@@ -1,0 +1,17 @@
+bin/
+obj/
+.tools/
+.vs/
+.idea/
+.env
+.env.*
+!.env.example
+*.user
+*.suo
+TestResults/
+coverage/
+artifacts/
+publish/
+*.log
+Thumbs.db
+.DS_Store

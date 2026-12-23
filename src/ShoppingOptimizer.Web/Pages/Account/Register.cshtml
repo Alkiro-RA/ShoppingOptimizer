@@ -1,0 +1,13 @@
+@page
+@model ShoppingOptimizer.Web.Pages.Account.RegisterModel
+@{ ViewData["Title"] = "Rejestracja"; }
+<section class="card auth-card">
+    <div class="eyebrow">Dołącz do nas</div><h1 class="auth-title">Utwórz konto</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="callout callout-warning"></div>
+        <div class="field"><label asp-for="Input.Email">Adres e-mail</label><input asp-for="Input.Email" class="input" type="email" autocomplete="email" /></div>
+        <div class="field"><label asp-for="Input.Password">Hasło</label><input asp-for="Input.Password" class="input" type="password" autocomplete="new-password" /></div>
+        <div class="field"><label asp-for="Input.ConfirmPassword">Powtórz hasło</label><input asp-for="Input.ConfirmPassword" class="input" type="password" autocomplete="new-password" /></div>
+        <button class="btn btn-primary" style="width:100%" type="submit">Utwórz konto</button>
+    </form>
+</section>

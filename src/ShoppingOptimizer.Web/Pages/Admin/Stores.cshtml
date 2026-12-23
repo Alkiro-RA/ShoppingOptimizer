@@ -1,0 +1,9 @@
+@page
+@model ShoppingOptimizer.Web.Pages.Admin.StoresModel
+@{ ViewData["Title"] = "Sklepy"; }
+<div class="admin-layout"><partial name="_AdminNavigation" /><section class="admin-main">
+    <div class="admin-title"><div><div class="eyebrow">Panel administratora</div><h1>Sklepy</h1><p>Podgląd sklepów. Nowe rekordy są dodawane przez import.</p></div></div>
+    <div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Sklep</th><th>Kod</th><th>Oferty</th><th>Reguły dostawy</th></tr></thead><tbody>
+    @foreach (var store in Model.Stores) { <tr><td>@store.Name</td><td>@store.StoreCode</td><td>@store.OfferCount</td><td>@store.RuleCount</td></tr> }
+    </tbody></table></div></div>
+</section></div>

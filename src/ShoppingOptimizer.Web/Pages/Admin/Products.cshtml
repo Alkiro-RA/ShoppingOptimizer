@@ -1,0 +1,9 @@
+@page
+@model ShoppingOptimizer.Web.Pages.Admin.ProductsModel
+@{ ViewData["Title"] = "Produkty"; }
+<div class="admin-layout"><partial name="_AdminNavigation" /><section class="admin-main">
+    <div class="admin-title"><div><div class="eyebrow">Panel administratora</div><h1>Produkty</h1><p>Podgląd katalogu. Produkty są wprowadzane i aktualizowane przez import.</p></div></div>
+    <div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Produkt</th><th>Kod</th><th>Kategoria</th></tr></thead><tbody>
+    @foreach (var product in Model.Products) { <tr><td>@product.Name</td><td>@product.ProductCode</td><td>@product.CategoryName</td></tr> }
+    </tbody></table></div></div>
+</section></div>

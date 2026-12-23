@@ -1,0 +1,34 @@
+@page
+@model ShoppingOptimizer.Web.Pages.CartModel
+@attribute [Microsoft.AspNetCore.Authorization.Authorize(Roles = "User")]
+@{
+    ViewData["Title"] = "Koszyk";
+}
+<div class="page-head">
+    <div><div class="eyebrow">Zakupy · Koszyk</div><h1 class="h1">Twój koszyk</h1><p class="lead">Ilości są weryfikowane ponownie na serwerze przed optymalizacją.</p></div>
+    <a class="btn btn-secondary" asp-page="/Index">Wróć do katalogu</a>
+</div>
+@Html.AntiForgeryToken()
+<div class="grid cart-layout">
+    <section class="card card-pad">
+        <div class="store-head">
+            <h2 class="section-title">Pozycje koszyka</h2>
+            <div class="toolbar">
+                <span class="pill pill-blue" data-cart-count>0 szt.</span>
+                <button class="btn btn-danger btn-small" type="button" data-clear-cart>Wyczyść koszyk</button>
+            </div>
+        </div>
+        <div data-cart-items></div>
+    </section>
+    <aside class="card card-pad">
+        <div class="eyebrow">Podsumowanie</div>
+        <h2 class="section-title">Przed optymalizacją</h2>
+        <div class="summary-line"><span class="sub">Szacunkowa suma produktów</span><strong data-cart-subtotal>0,00 zł</strong></div>
+        <div class="summary-line"><span class="sub">Dostawa (górny szacunek)</span><strong data-cart-delivery>0,00 zł</strong></div>
+        <div class="summary-line total"><span>Razem · pesymistyczny szacunek</span><span data-cart-total>0,00 zł</span></div>
+        <p class="small muted">Serwer dobiera najtańsze dostępne oferty z uwzględnieniem stanów, a dla użytych sklepów dolicza najwyższy aktywny koszt dostawy. Optymalizator ponownie pobierze ceny, stany i reguły.</p>
+        <button class="btn btn-primary" style="width:100%" type="button" data-optimize>Optymalizuj zakupy</button>
+    </aside>
+</div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="~/js/cart.js" asp-append-version="true"></script>

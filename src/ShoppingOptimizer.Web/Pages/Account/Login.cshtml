@@ -1,0 +1,14 @@
+@page
+@model ShoppingOptimizer.Web.Pages.Account.LoginModel
+@{ ViewData["Title"] = "Logowanie"; }
+<section class="card auth-card">
+    <div class="eyebrow">Witaj ponownie</div><h1 class="auth-title">Zaloguj się</h1>
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="callout callout-warning"></div>
+        <div class="field"><label asp-for="Input.Email">Adres e-mail</label><input asp-for="Input.Email" class="input" type="email" autocomplete="email" /></div>
+        <div class="field"><label asp-for="Input.Password">Hasło</label><input asp-for="Input.Password" class="input" type="password" autocomplete="current-password" /></div>
+        <div class="field"><label><input asp-for="Input.RememberMe" /> Zapamiętaj mnie</label></div>
+        <button class="btn btn-primary" style="width:100%" type="submit">Zaloguj się</button>
+    </form>
+    <div class="auth-footer">Nie masz konta? <a asp-page="/Account/Register">Utwórz konto</a></div>
+</section>

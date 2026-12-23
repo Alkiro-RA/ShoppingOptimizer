@@ -1,0 +1,15 @@
+.git/
+.vs/
+.idea/
+.tools/
+.env
+**/bin/
+**/obj/
+**/TestResults/
+**/coverage/
+**/*.user
+**/*.suo
+.env
+.env.*
+!.env.example
+README.md

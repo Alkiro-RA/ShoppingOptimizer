@@ -1,0 +1,21 @@
+@page
+@model ShoppingOptimizer.Web.Pages.Admin.IndexModel
+@{ ViewData["Title"] = "Panel administratora"; }
+<div class="admin-layout">
+    <partial name="_AdminNavigation" />
+    <section class="admin-main">
+        <div class="admin-title"><div><div class="eyebrow">Panel administratora</div><h1>Pulpit administratora</h1><p>Przegląd danych aplikacji.</p></div></div>
+        <div class="stats">
+            <div class="card stat"><div class="stat-label">Produkty</div><div class="stat-value">@Model.ProductCount</div></div>
+            <div class="card stat"><div class="stat-label">Sklepy</div><div class="stat-value">@Model.StoreCount</div></div>
+            <div class="card stat"><div class="stat-label">Oferty</div><div class="stat-value">@Model.OfferCount</div></div>
+            <div class="card stat"><div class="stat-label">Próg e-mail</div><div class="stat-value">@Model.EmailThreshold s</div></div>
+        </div>
+        <div class="grid grid-2">
+            <a class="store-block" asp-page="Offers"><strong>Oferty sklepów</strong><p class="small muted">Edytuj cenę i stan istniejących ofert.</p></a>
+            <a class="store-block" asp-page="DeliveryRules"><strong>Reguły dostawy</strong><p class="small muted">Edytuj warunki, priorytet, koszt i aktywność.</p></a>
+            <a class="store-block" asp-page="Import"><strong>Import XLSX</strong><p class="small muted">Waliduj i importuj dane przez upsert.</p></a>
+            <a class="store-block" asp-page="Settings"><strong>Ustawienia</strong><p class="small muted">Zmień próg wysyłki wyniku e-mailem.</p></a>
+        </div>
+    </section>
+</div>

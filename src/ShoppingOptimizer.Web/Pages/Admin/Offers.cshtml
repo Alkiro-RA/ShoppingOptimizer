@@ -1,0 +1,22 @@
+@page
+@model ShoppingOptimizer.Web.Pages.Admin.OffersModel
+@{ ViewData["Title"] = "Oferty sklepów"; }
+<div class="admin-layout"><partial name="_AdminNavigation" /><section class="admin-main">
+    <div class="admin-title"><div><div class="eyebrow">Panel administratora</div><h1>Oferty sklepów</h1><p>Edytuj cenę i stan istniejącej oferty.</p></div></div>
+    @if (Model.Message is not null) { <div class="callout callout-success">@Model.Message</div> }
+    @if (Model.Error is not null) { <div class="callout callout-warning">@Model.Error</div> }
+    <div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Produkt</th><th>Sklep</th><th>Cena jednostkowa</th><th>Stan</th><th></th></tr></thead><tbody>
+    @for (var index = 0; index < Model.Offers.Count; index++)
+    {
+        var offer = Model.Offers[index];
+        var formId = $"offer-form-{index}";
+        <tr>
+            <td><form id="@formId" method="post" asp-page-handler="Update"><input type="hidden" name="ProductCode" value="@offer.ProductCode" /><input type="hidden" name="StoreCode" value="@offer.StoreCode" /></form>@offer.ProductName <div class="item-sub">@offer.ProductCode</div></td>
+            <td>@offer.StoreName <div class="item-sub">@offer.StoreCode</div></td>
+            <td><input form="@formId" class="input" name="UnitPrice" type="number" min="0" step="0.01" value="@offer.UnitPrice.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)" /></td>
+            <td><input form="@formId" class="input" name="StockQuantity" type="number" min="0" step="1" value="@offer.StockQuantity" /></td>
+            <td><button form="@formId" class="btn btn-secondary btn-small" type="submit">Zapisz</button></td>
+        </tr>
+    }
+    </tbody></table></div></div>
+</section></div>

@@ -1,0 +1,16 @@
+@page
+@model ShoppingOptimizer.Web.Pages.Admin.ImportModel
+@{ ViewData["Title"] = "Import danych"; }
+<div class="admin-layout"><partial name="_AdminNavigation" /><section class="admin-main">
+    <div class="admin-title"><div><div class="eyebrow">Panel administratora</div><h1>Import danych</h1><p>Importuj jeden skoroszyt XLSX. Rekordy są aktualizowane po stabilnych kodach.</p></div></div>
+    @if (Model.Error is not null) { <div class="callout callout-warning">@Model.Error</div> }
+    @if (Model.Summary is not null)
+    {
+        <div class="callout callout-success">Import zakończony: dodano @Model.Summary.AddedProducts produktów, zaktualizowano @Model.Summary.UpdatedProducts; dodano @Model.Summary.AddedOffers ofert, zaktualizowano @Model.Summary.UpdatedOffers; dodano @Model.Summary.AddedRules reguł, zaktualizowano @Model.Summary.UpdatedRules.</div>
+    }
+    <section class="card card-pad" style="max-width:700px"><form method="post" enctype="multipart/form-data">
+        <div class="field"><label asp-for="Workbook">Plik skoroszytu (.xlsx)</label><input asp-for="Workbook" class="input" type="file" accept=".xlsx" /></div>
+        <p class="small muted">Arkusze: Categories, Products, Stores, Offers, DeliveryRules. Import nie usuwa rekordów pominiętych w pliku.</p>
+        <button class="btn btn-primary" type="submit">Sprawdź i importuj</button>
+    </form></section>
+</section></div>

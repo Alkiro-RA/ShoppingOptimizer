@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reguły dostawy · ShoppingOptimizer</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">S</span><span>ShoppingOptimizer<small>ADMINISTRATION</small></span></a>
+      <div class="top-actions">
+        <span class="pill pill-blue">Panel administratora</span>
+        <a class="btn btn-secondary btn-small" href="../customer/catalog.html">Widok kupującego</a>
+        <a class="btn btn-quiet btn-small" href="../auth/login.html">Wyloguj</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="page">
+    <div class="container admin-layout">
+      <aside class="sidebar">
+        <div class="side-label">Zarządzanie</div>
+        <a class="side-link" href="dashboard.html"><span class="side-icon">▦</span>Pulpit</a>
+        <a class="side-link" href="catalog.html"><span class="side-icon">▤</span>Produkty</a>
+        <a class="side-link" href="offers.html"><span class="side-icon">▣</span>Oferty sklepów</a>
+        <a class="side-link" href="stores.html"><span class="side-icon">⌂</span>Sklepy</a>
+        <a class="side-link active" href="delivery-rules.html"><span class="side-icon">⇄</span>Reguły dostawy</a>
+        <a class="side-link" href="import.html"><span class="side-icon">⇧</span>Import danych</a>
+        <a class="side-link" href="settings.html"><span class="side-icon">⚙</span>Ustawienia</a>
+      </aside>
+
+      <section class="admin-main">
+        <div class="admin-title">
+          <div>
+            <div class="eyebrow">Panel administratora</div>
+            <h1>Reguły dostawy</h1>
+            <p>Przeglądaj i edytuj warunki dostawy osobno dla każdego sklepu.</p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-bottom:19px">
+          Reguły są dodawane i aktualizowane przez import danych. Dla zamówienia w danym sklepie wybierana jest dokładnie jedna pasująca, aktywna reguła: najpierw według najwyższego priorytetu, następnie najniższego kosztu dostawy, a przy remisie — najniższego ID.
+        </div>
+
+        <!-- Sklep C -->
+        <section class="store-rules-section" data-store-name="Sklep C" aria-labelledby="store-c-heading">
+          <div class="store-rules-heading">
+            <div>
+              <div class="store-rules-title" id="store-c-heading"><span class="store-symbol">🏬</span>Sklep C</div>
+              <div class="small muted">STORE_003 · 4 reguły dostawy</div>
+            </div>
+            <span class="pill pill-green">Aktywny sklep</span>
+          </div>
+          <div class="grid rule-list">
+            <article class="rule-card" data-rule-card>
+              <div class="rule-top">
+                <div>
+                  <div class="rule-name" data-rule-name>Dostawa standardowa</div>
+                  <div class="rule-condition" data-rule-condition>Warunek: zawsze (reguła domyślna)</div>
+                  <div class="rule-detail" data-rule-detail>Koszt: 15,00 zł · ID: 12</div>
+                </div>
+                <div class="rule-side">
+                  <div class="priority" data-rule-priority>0</div>
+                  <span class="pill pill-green" data-rule-status>Aktywna</span>
+                </div>
+              </div>
+              <div class="toolbar rule-actions">
+                <button class="btn btn-secondary btn-small" type="button" data-edit-rule data-rule-id="12" data-rule-name="Dostawa standardowa" data-rule-type="Always" data-rule-operator="GreaterThanOrEqual" data-rule-value="0" data-rule-category="" data-rule-cost="15" data-rule-priority="0" data-rule-active="true">Edytuj</button>
+              </div>
+            </article>
+
+            <article class="rule-card" data-rule-card>
+              <div class="rule-top">
+                <div>
+                  <div class="rule-name" data-rule-name>Darmowa dostawa od 100 zł</div>
+                  <div class="rule-condition" data-rule-condition>Warunek: wartość zamówienia w sklepie ≥ 100,00 zł</div>
+                  <div class="rule-detail" data-rule-detail>Koszt: 0,00 zł · ID: 18</div>
+                </div>
+                <div class="rule-side">
+                  <div class="priority" data-rule-priority>2</div>
+                  <span class="pill pill-green" data-rule-status>Aktywna</span>
+                </div>
+              </div>
+              <div class="toolbar rule-actions">
+                <button class="btn btn-secondary btn-small" type="button" data-edit-rule data-rule-id="18" data-rule-name="Darmowa dostawa od 100 zł" data-rule-type="StoreOrderValue" data-rule-operator="GreaterThanOrEqual" data-rule-value="100" data-rule-category="" data-rule-cost="0" data-rule-priority="2" data-rule-active="true">Edytuj</button>
+              </div>
+            </article>
+
+            <article class="rule-card" data-rule-card>
+              <div class="rule-top">
+                <div>
+                  <div class="rule-name" data-rule-name>Promocja – elektronika</div>
+                  <div class="rule-condition" data-rule-condition>Warunek: wartość kategorii „Elektronika” w sklepie ≥ 500,00 zł</div>
+                  <div class="rule-detail" data-rule-detail>Koszt: 8,00 zł · ID: 21</div>
+                </div>
+                <div class="rule-side">
+                  <div class="priority" data-rule-priority>3</div>
+                  <span class="pill pill-green" data-rule-status>Aktywna</span>
+                </div>
+              </div>
+              <div class="toolbar rule-actions">
+                <button class="btn btn-secondary btn-small" type="button" data-edit-rule data-rule-id="21" data-rule-name="Promocja – elektronika" data-rule-type="CategoryOrderValue" data-rule-operator="GreaterThanOrEqual" data-rule-value="500" data-rule-category="Elektronika" data-rule-cost="8" data-rule-priority="3" data-rule-active="true">Edytuj</button>
+              </div>
+            </article>
+
+            <article class="rule-card" data-rule-card>
+              <div class="rule-top">
+                <div>
+                  <div class="rule-name" data-rule-name>Promocja od 200 zł</div>
+                  <div class="rule-condition" data-rule-condition>Warunek: wartość zamówienia w sklepie ≥ 200,00 zł</div>
+                  <div class="rule-detail" data-rule-detail>Koszt: 5,00 zł · ID: 24</div>
+                </div>
+                <div class="rule-side">
+                  <div class="priority" data-rule-priority>2</div>
+                  <span class="pill pill-green" data-rule-status>Aktywna</span>
+                </div>
+              </div>
+              <div class="toolbar rule-actions">
+                <button class="btn btn-secondary btn-small" type="button" data-edit-rule data-rule-id="24" data-rule-name="Promocja od 200 zł" data-rule-type="StoreOrderValue" data-rule-operator="GreaterThanOrEqual" data-rule-value="200" data-rule-category="" data-rule-cost="5" data-rule-priority="2" data-rule-active="true">Edytuj</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Sklep E -->
+        <section class="store-rules-section" data-store-name="Sklep E" aria-labelledby="store-e-heading">
+          <div class="store-rules-heading">
+            <div>
+              <div class="store-rules-title" id="store-e-heading"><span class="store-symbol">🛒</span>Sklep E</div>
+              <div class="small muted">STORE_005 · 3 reguły dostawy</div>
+            </div>
+            <span class="pill pill-green">Aktywny sklep</span>
+          </div>
+          <div class="grid rule-list">
+            <article class="rule-card" data-rule-card>
+              <div class="rule-top">
+                <div>
+                  <div class="rule-name" data-rule-name>Dostawa standardowa</div>
+                  <div class="rule-condition" data-rule-condition>Warunek: zawsze (reguła domyślna)</div>
+                  <div class="rule-detail" data-rule-detail>Koszt: 12,00 zł · ID: 31</div>
+                </div>
+                <div class="rule-side"><div class="priority" data-rule-priority>0</div><span class="pill pill-green" data-rule-status>Aktywna</span></div>
+              </div>
+              <div class="toolbar rule-actions">
+                <button class="btn btn-secondary btn-small" type="button" data-edit-rule data-rule-id="31" data-rule-name="Dostawa standardowa" data-rule-type="Always" data-rule-operator="GreaterThanOrEqual" data-rule-value="0" data-rule-category="" data-rule-cost="12" data-rule-priority="0" data-rule-active="true">Edytuj</button>
+              </div>
+            </article>
+            <article class="rule-card" data-rule-card>
+              <div class="rule-top">
+                <div>
+                  <div class="rule-name" data-rule-name>Darmowa dostawa od 80 zł</div>
+                  <div class="rule-condition" data-rule-condition>Warunek: wartość zamówienia w sklepie ≥ 80,00 zł</div>
+                  <div class="rule-detail" data-rule-detail>Koszt: 0,00 zł · ID: 32</div>
+                </div>
+                <div class="rule-side"><div class="priority" data-rule-priority>2</div><span class="pill pill-green" data-rule-status>Aktywna</span></div>
+              </div>
+              <div class="toolbar rule-actions">
+                <button class="btn btn-secondary btn-small" type="button" data-edit-rule data-rule-id="32" data-rule-name="Darmowa dostawa od 80 zł" data-rule-type="StoreOrderValue" data-rule-operator="GreaterThanOrEqual" data-rule-value="80" data-rule-category="" data-rule-cost="0" data-rule-priority="2" data-rule-active="true">Edytuj</button>
+              </div>
+            </article>
+            <article class="rule-card" data-rule-card>
+              <div class="rule-top">
+                <div>
+                  <div class="rule-name" data-rule-name>Promocja – nabiał</div>
+                  <div class="rule-condition" data-rule-condition>Warunek: wartość kategorii „Nabiał” w sklepie ≥ 60,00 zł</div>
+                  <div class="rule-detail" data-rule-detail>Koszt: 6,00 zł · ID: 33</div>
+                </div>
+                <div class="rule-side"><div class="priority" data-rule-priority>1</div><span class="pill pill-green" data-rule-status>Aktywna</span></div>
+              </div>
+              <div class="toolbar rule-actions">
+                <button class="btn btn-secondary btn-small" type="button" data-edit-rule data-rule-id="33" data-rule-name="Promocja – nabiał" data-rule-type="CategoryOrderValue" data-rule-operator="GreaterThanOrEqual" data-rule-value="60" data-rule-category="Nabiał" data-rule-cost="6" data-rule-priority="1" data-rule-active="true">Edytuj</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Market A -->
+        <section class="store-rules-section" data-store-name="Market A" aria-labelledby="store-a-heading">
+          <div class="store-rules-heading">
+            <div>
+              <div class="store-rules-title" id="store-a-heading"><span class="store-symbol">🏪</span>Market A</div>
+              <div class="small muted">STORE_001 · 2 reguły dostawy</div>
+            </div>
+            <span class="pill pill-green">Aktywny sklep</span>
+          </div>
+          <div class="grid rule-list">
+            <article class="rule-card" data-rule-card>
+              <div class="rule-top">
+                <div>
+                  <div class="rule-name" data-rule-name>Dostawa standardowa</div>
+                  <div class="rule-condition" data-rule-condition>Warunek: zawsze (reguła domyślna)</div>
+                  <div class="rule-detail" data-rule-detail>Koszt: 10,00 zł · ID: 41</div>
+                </div>
+                <div class="rule-side"><div class="priority" data-rule-priority>0</div><span class="pill pill-green" data-rule-status>Aktywna</span></div>
+              </div>
+              <div class="toolbar rule-actions">
+                <button class="btn btn-secondary btn-small" type="button" data-edit-rule data-rule-id="41" data-rule-name="Dostawa standardowa" data-rule-type="Always" data-rule-operator="GreaterThanOrEqual" data-rule-value="0" data-rule-category="" data-rule-cost="10" data-rule-priority="0" data-rule-active="true">Edytuj</button>
+              </div>
+            </article>
+            <article class="rule-card" data-rule-card>
+              <div class="rule-top">
+                <div>
+                  <div class="rule-name" data-rule-name>Promocja – pieczywo</div>
+                  <div class="rule-condition" data-rule-condition>Warunek: wartość kategorii „Pieczywo” w sklepie ≥ 30,00 zł</div>
+                  <div class="rule-detail" data-rule-detail>Koszt: 4,00 zł · ID: 42</div>
+                </div>
+                <div class="rule-side"><div class="priority" data-rule-priority>1</div><span class="pill pill-green" data-rule-status>Aktywna</span></div>
+              </div>
+              <div class="toolbar rule-actions">
+                <button class="btn btn-secondary btn-small" type="button" data-edit-rule data-rule-id="42" data-rule-name="Promocja – pieczywo" data-rule-type="CategoryOrderValue" data-rule-operator="GreaterThanOrEqual" data-rule-value="30" data-rule-category="Pieczywo" data-rule-cost="4" data-rule-priority="1" data-rule-active="true">Edytuj</button>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal edycji reguły: otwierany nad stroną, bez przewijania do formularza. -->
+  <dialog class="rule-dialog" id="ruleEditorDialog" aria-labelledby="ruleDialogTitle" aria-describedby="ruleDialogDescription">
+    <form id="ruleEditorForm">
+      <div class="rule-dialog-header">
+        <div>
+          <div class="eyebrow">Edycja reguły dostawy · ID <span data-dialog-rule-id>—</span></div>
+          <h2 id="ruleDialogTitle">Edytuj regułę</h2>
+          <p id="ruleDialogDescription">Podgląd warunku i edycja parametrów wybranej reguły.</p>
+        </div>
+        <button class="dialog-x" type="button" data-dialog-close aria-label="Zamknij okno">×</button>
+      </div>
+
+      <div class="rule-dialog-body">
+        <div class="rule-preview-box">
+          <div class="rule-preview-label">Podgląd warunku</div>
+          <div class="rule-preview-text" data-condition-preview>Reguła domyślna — zawsze stosowana, jeśli nie wybrano reguły o wyższym priorytecie.</div>
+        </div>
+
+        <div class="field">
+          <label for="ruleStore">Sklep</label>
+          <input class="input" id="ruleStore" name="store" value="" readonly>
+        </div>
+        <div class="field">
+          <label for="ruleName">Nazwa reguły</label>
+          <input class="input" id="ruleName" name="name" required maxlength="100">
+        </div>
+
+        <div class="field">
+          <label for="ruleConditionType">Typ warunku</label>
+          <select class="select" id="ruleConditionType" name="conditionType">
+            <option value="Always">Always – bez warunku</option>
+            <option value="StoreOrderValue">StoreOrderValue – wartość zamówienia w sklepie</option>
+            <option value="CategoryOrderValue">CategoryOrderValue – wartość produktów w kategorii</option>
+          </select>
+        </div>
+
+        <div class="field hide" data-category-field>
+          <label for="ruleCategory">Kategoria</label>
+          <select class="select" id="ruleCategory" name="category">
+            <option value="Elektronika">Elektronika</option>
+            <option value="Nabiał">Nabiał</option>
+            <option value="Pieczywo">Pieczywo</option>
+            <option value="Napoje">Napoje</option>
+            <option value="Produkty sypkie">Produkty sypkie</option>
+            <option value="Oleje">Oleje</option>
+            <option value="Przetwory">Przetwory</option>
+            <option value="Słodycze">Słodycze</option>
+          </select>
+        </div>
+
+        <div class="grid grid-2" data-threshold-fields>
+          <div class="field">
+            <label for="ruleOperator">Operator</label>
+            <select class="select" id="ruleOperator" name="operator">
+              <option value="GreaterThanOrEqual">Większe lub równe (≥)</option>
+              <option value="GreaterThan">Większe niż (&gt;)</option>
+              <option value="LessThanOrEqual">Mniejsze lub równe (≤)</option>
+              <option value="LessThan">Mniejsze niż (&lt;)</option>
+              <option value="Equal">Równe (=)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ruleValue">Wartość graniczna (zł)</label>
+            <input class="input" id="ruleValue" name="value" type="number" min="0" step="0.01">
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="ruleCost">Koszt dostawy (zł)</label>
+            <input class="input" id="ruleCost" name="cost" type="number" min="0" step="0.01" required>
+          </div>
+          <div class="field">
+            <label for="rulePriority">Priorytet</label>
+            <input class="input" id="rulePriority" name="priority" type="number" step="1" required>
+          </div>
+        </div>
+
+        <label class="rule-active-toggle">
+          <input type="checkbox" name="active" id="ruleActive">
+          <span><strong>Reguła aktywna</strong><small>Nieaktywne reguły nie są brane pod uwagę podczas optymalizacji.</small></span>
+        </label>
+      </div>
+
+      <div class="rule-dialog-footer">
+        <span class="helper">Makieta demonstracyjna — zmiany nie są zapisywane w bazie.</span>
+        <div class="toolbar">
+          <button class="btn btn-secondary" type="button" data-dialog-close>Anuluj</button>
+          <button class="btn btn-primary" type="submit">Zapisz zmiany</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="footer"><div class="container">ShoppingOptimizer · Makieta interfejsu · Dane i działania demonstracyjne</div></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
